@@ -12,7 +12,7 @@
 - Orca headless tarball 1.4.309
 - magpie binary 0.1.6157
 - `MODEL_ID=baidu-qianfan/deepseek-v4.1-flash-1017[1m]`
-- magpie config restored from an existing host (providers/keys); no CNB/Tavily tokens
+- magpie config restored from an existing host (providers/keys); no CNB token / Doubao Search key
 
 ## Result
 
@@ -34,7 +34,7 @@
 ## Not tested here
 
 - Orca account login / first bot UI / offer cards
-- CNB/Tavily MCP tokens
+- CNB token / Doubao Search key
 - Figma OAuth, Feishu DM
 - Tailscale Serve / SSH tunnel entry
 - Full L2 bot chain (tested on the private host)

@@ -9,7 +9,7 @@
 # Optional:
 #   ANTHROPIC_BASE_URL           default http://127.0.0.1:3425
 #   ANTHROPIC_AUTH_TOKEN         default "magpie" (local gateway token)
-#   CNB_API_TOKEN, TAVILY_API_KEY  install MCP servers if both set
+#   CNB_API_TOKEN, DOUBAO_SEARCH_API_KEY  install MCP servers if both set
 #   PROJECTS_DIR                 default $HOME/projects
 #   ORCA_DIR                     default $HOME/.local/orca-server
 #   ORCA_PORT                    default 16768
@@ -141,10 +141,10 @@ PY
 chmod +x "$PROJECTS_DIR"/*.sh 2>/dev/null || true
 
 log "mcp (optional)"
-if [ -n "${CNB_API_TOKEN:-}" ] && [ -n "${TAVILY_API_KEY:-}" ]; then
-  CNB_API_TOKEN="$CNB_API_TOKEN" TAVILY_API_KEY="$TAVILY_API_KEY" bash "$REPO_DIR/scripts/install-mcp.sh"
+if [ -n "${CNB_API_TOKEN:-}" ] && [ -n "${DOUBAO_SEARCH_API_KEY:-}" ]; then
+  CNB_API_TOKEN="$CNB_API_TOKEN" DOUBAO_SEARCH_API_KEY="$DOUBAO_SEARCH_API_KEY" bash "$REPO_DIR/scripts/install-mcp.sh"
 else
-  echo "skip: set CNB_API_TOKEN and TAVILY_API_KEY, then run scripts/install-mcp.sh"
+  echo "skip: set CNB_API_TOKEN and DOUBAO_SEARCH_API_KEY, then run scripts/install-mcp.sh"
 fi
 
 log "manual steps (must be done by the owner)"

@@ -7,7 +7,7 @@
 | Orca bot 列表为空 | 账号/云同步可能清掉；重新登录，第一个 bot 用 UI 重建 |
 | `bot create` 被拒 | 普通 shell 不允许；第一个 bot 用 UI，后续在 bot chat 里用 `--offer` |
 | `no_active_sender_terminal` | `orchestration send` 必须在 bot/Orca terminal 里执行，不能纯 SSH |
-| MCP 某个服务失败 | `claude mcp list`；CNB/Tavily 检查 token；Figma 重新 `claude mcp login figma --no-browser` |
+| MCP 某个服务失败 | `claude mcp list`；CNB/豆包搜索检查 token/key；Figma 重新 `claude mcp login figma --no-browser` |
 | Figma 显示 Connected 但 tools 超时 | 远程 MCP 慢/授权过期；重授权，或稍后重试 |
 | 飞书群 @ 没反应（群可选未配置） | 当前 DM-only；若启用群，确认小助理在群里、@ 到它、connector 在线；`~/.config/orca/lark-state.json` 的 `threads` 是否为 0 |
 | 飞书回复不在群里平铺 | 当前 DM-only；若启用群，Orca 把回复写在飞书线程里，点开线程看 |

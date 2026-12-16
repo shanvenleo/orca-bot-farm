@@ -94,7 +94,7 @@ bash scripts/verify.sh
 
 ## 密钥清单
 
-- `CNB_API_TOKEN`、`TAVILY_API_KEY`（`~/.claude.json` MCP env）
+- `CNB_API_TOKEN`、`DOUBAO_SEARCH_API_KEY`（`~/.claude.json` MCP env）
 - `~/.claude/.credentials.json`（Figma OAuth）
 - `~/.config/magpie/web-key`、`caller-keys.json`、`logins.json`、`plugin-auth.json`
 - Orca `~/.config/orca/*` 凭据、`~/.orca/orcad-secret-store-*.json`

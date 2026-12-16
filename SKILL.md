@@ -19,7 +19,7 @@ When done, the user has:
 - Shared `小助理` + template `产品`/`研发`/`评审`; per-project `产品-<project>`/`研发-<project>`/`评审-<project>` (L2), mapped in `bots.json`
 - `产品-<project>` is the project total lead: requirements, architecture, prototype/UI, acceptance, feedback, progress; only excluded from writing code
 - A nightly automation at 22:00 that reads `tasks/inbox.md` and dispatches work
-- Optional MCP tools (CNB, Tavily, Figma) and optional skill packs
+- Optional MCP tools (CNB, Doubao Search, Figma) and optional skill packs
 - Backup scripts for config and encrypted state
 
 ## Safety
@@ -40,7 +40,7 @@ When done, the user has:
 | `MAGPIE_BIN` | if magpie not installed | path to the magpie binary |
 | `ANTHROPIC_BASE_URL` | no | default `http://127.0.0.1:3425` |
 | `ANTHROPIC_AUTH_TOKEN` | no | gateway token; default `magpie` |
-| `CNB_API_TOKEN`, `TAVILY_API_KEY` | no | install MCP if both provided |
+| `CNB_API_TOKEN`, `DOUBAO_SEARCH_API_KEY` | no | install MCP if both provided |
 | `PROJECTS_DIR` | no | default `~/projects` |
 | `ORCA_PORT` | no | default `16768` |
 | `MAGPIE_PORT` | no | default `3426` |
@@ -103,7 +103,7 @@ Ask for these before changing the host. If the user does not have Orca/magpie in
 | Bot list empty after restore | Orca credentials are machine-bound; re-login and recreate the first bot in UI |
 | `bot create` refuses from shell | First bot must be created in UI; later offers must run from a bot chat |
 | `no_active_sender_terminal` | Orchestration send must run inside a bot/Orca terminal, not a plain SSH shell |
-| MCP server fails | `claude mcp list`; Figma needs OAuth; CNB/Tavily need tokens |
+| MCP server fails | `claude mcp list`; Figma needs OAuth; CNB/Doubao Search need token/key |
 | Nightly run skipped | Precheck found no `- [ ]` tasks |
 | High memory | ≤2 concurrent agents; each active agent starts MCP clients |
 

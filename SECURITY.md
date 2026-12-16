@@ -21,7 +21,7 @@
 
 ## 密钥
 
-- `CNB_API_TOKEN`、`TAVILY_API_KEY`：环境变量注入，不写仓库。
+- `CNB_API_TOKEN`、`DOUBAO_SEARCH_API_KEY`：环境变量注入，不写仓库。
 - `ANTHROPIC_AUTH_TOKEN`：`~/.claude/settings.json`，600 权限；备份时保留。
 - Figma OAuth：`~/.claude/.credentials.json`；迁移时重授权更安全。
 - magpie：`~/.config/magpie/web-key`、`caller-keys.json`、`logins.json`、`plugin-auth.json`。
@@ -36,7 +36,7 @@
 
 ## 第三方
 
-Orca、magpie、Claude Code、模型供应商、CNB、Tavily、Figma 和第三方技能包各有自己的许可与安全模型；本仓库不附带它们的二进制或技能内容。见 [NOTICE](NOTICE)。
+Orca、magpie、Claude Code、模型供应商、CNB、火山引擎豆包搜索、Figma 和第三方技能包各有自己的许可与安全模型；本仓库不附带它们的二进制或技能内容。见 [NOTICE](NOTICE)。
 
 ## 报告问题
 

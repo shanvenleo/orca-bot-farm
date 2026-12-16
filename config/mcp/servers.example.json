@@ -1,5 +1,5 @@
 {
-  "_comment": "Tokens are placeholders. install-mcp.sh substitutes CNB_API_TOKEN and TAVILY_API_KEY from the environment.",
+  "_comment": "Tokens are placeholders. install-mcp.sh substitutes CNB_API_TOKEN and DOUBAO_SEARCH_API_KEY, and points doubao-search at config/mcp/doubao-search-mcp.py.",
   "mcpServers": {
     "cnb": {
       "type": "stdio",
@@ -9,12 +9,12 @@
         "API_TOKEN": "${CNB_API_TOKEN}"
       }
     },
-    "tavily": {
+    "doubao-search": {
       "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "tavily-mcp@0.2.22"],
+      "command": "python3",
+      "args": ["__DOUBAO_SEARCH_MCP_PATH__"],
       "env": {
-        "TAVILY_API_KEY": "${TAVILY_API_KEY}"
+        "DOUBAO_SEARCH_API_KEY": "${DOUBAO_SEARCH_API_KEY}"
       }
     },
     "figma": {

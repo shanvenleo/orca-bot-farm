@@ -60,7 +60,7 @@
 - 通用 `apply-role-souls.sh`：支持 `<role>-<project>`，新增角色只需加 `_roles/<role>.md`
 - 夜间自动化 + 每周记忆审计
 - 飞书 DM-only：只给小助理一个 connector；项目 bot 不进飞书
-- 可选 MCP：CNB、Tavily、Figma
+- 可选 MCP：CNB、豆包搜索（火山引擎）、Figma
 - 配置归档 + age 加密状态快照 + 恢复/校验脚本
 
 ## 它不做什么
@@ -80,7 +80,7 @@
 - Node.js + npm（用于 Claude Code）
 - Orca headless tarball、magpie 二进制
 - 一个 Anthropic 兼容模型网关（magpie 或其它）
-- 可选：CNB/Tavily token、Figma 账号、飞书应用
+- 可选：CNB token、豆包搜索 key、Figma 账号、飞书应用
 
 ## 快速开始
 
@@ -125,7 +125,7 @@ bash scripts/bootstrap.sh
 | 安装 Claude Code / 服务 / 模板 | ✅ | |
 | settings 合并（保留 base URL/token） | ✅ | |
 | 项目模板、角色 SOUL | ✅ | |
-| MCP（CNB/Tavily） | ✅（有 token） | |
+| MCP（CNB/豆包搜索） | ✅（有 token/key） | |
 | 夜间自动化 | ✅（bot 已存在） | |
 | verify/doctor/backup | ✅ | |
 | Orca 登录 / 手机 Relay | | ✅ |

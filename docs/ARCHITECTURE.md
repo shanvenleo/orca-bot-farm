@@ -10,7 +10,7 @@ PC (Tailscale Serve; SSH fallback) ─┼─→  Orca server  127.0.0.1:16768
                       │      │     └─ Claude Code
                       │      │           └─ magpie gateway 127.0.0.1:3425
                       │      │                 └─ model provider
-                      │      ├─ MCP: cnb / tavily / figma
+                      │      ├─ MCP: cnb / doubao-search / figma
                       │      └─ automations (22:00 nightly)
                       │
                       └─ projects/  (shared memory, tasks, reports)

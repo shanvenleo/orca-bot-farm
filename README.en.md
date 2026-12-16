@@ -17,7 +17,7 @@ A **Claude Code skill + bootstrap kit** for a multi-bot farm on a Linux server: 
 - Nightly automation at 22:00, with a precheck that skips empty nights
 - Per-project bot sets (L2) and a weekly memory audit
 - Feishu **DM-only**: only **小助理** gets a connector; project bots stay internal; results go back to the current DM/thread (group optional, not configured)
-- Optional MCP: CNB, Tavily, Figma
+- Optional MCP: CNB, Doubao Search (Volcengine), Figma
 - Config export + age-encrypted state snapshots + restore/verify scripts
 
 ## What it does **not** do
@@ -60,7 +60,7 @@ bash scripts/bootstrap.sh
 - Node.js + npm (for Claude Code)
 - Orca headless tarball and magpie binary
 - A model gateway reachable at `ANTHROPIC_BASE_URL` (magpie or any Anthropic-compatible gateway)
-- Optional: CNB/Tavily tokens, Figma account, Feishu app
+- Optional: CNB token, Doubao Search key, Figma account, Feishu app
 
 ## Automated vs manual
 
@@ -69,7 +69,7 @@ bash scripts/bootstrap.sh
 | Install Claude Code / services / templates | ✅ | |
 | Settings merge (keeps base URL/token) | ✅ | |
 | Project templates, role SOULs | ✅ | |
-| MCP (CNB/Tavily) | ✅ with tokens | |
+| MCP (CNB/Doubao Search) | ✅ with token + key | |
 | Nightly automation | ✅ after bots exist | |
 | Verify/doctor/backup | ✅ | |
 | Orca login / phone Relay | | ✅ |

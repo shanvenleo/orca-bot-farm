@@ -53,6 +53,16 @@ export PATH="$HOME/.local/bin:$HOME/.local/orca-server/bin:$PATH"
 
 `verify.sh`、`doctor.sh`、`install-mcp.sh`、`export-config.sh` 已自动前置这两个目录。
 
+## 搜索用哪个？怎么配？
+
+用火山引擎豆包搜索，MCP 名 `doubao-search`，工具 `mcp__doubao-search__web_search`。key 在火山引擎「联网搜索」控制台申请：
+
+```bash
+CNB_API_TOKEN=... DOUBAO_SEARCH_API_KEY=... bash scripts/install-mcp.sh
+```
+
+MCP 是 user scope，所有 bot 共享，不需要逐 bot 配。验证 `claude mcp list` 显示 `doubao-search ... ✔ Connected`。内置 WebSearch 经第三方模型网关拿不到可用结果，角色 SOUL 已写明只走豆包搜索。
+
 ## 夜间任务为什么没跑？
 
 `nightly-precheck.sh` 没找到任何项目的 `tasks/inbox.md` 里有 `- [ ]` 任务时会跳过整晚。加一条任务，或手动 `automations run <id>`（手动运行不执行 precheck）。

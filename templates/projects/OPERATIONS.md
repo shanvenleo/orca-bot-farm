@@ -57,7 +57,7 @@
 ## 已有技能与外部工具
 
 - `~/.claude/skills` 可放团队共享技能（可选；本仓库不附带第三方技能）。
-- MCP 可选：`cnb`、`tavily`、`figma`，按需配置；Figma 需要一次 OAuth 授权。
+- MCP 可选：`cnb`、`doubao-search`、`figma`，按需配置；Figma 需要一次 OAuth 授权。
 - 新建的项目 bot 会自动继承这些技能和 MCP（若已配置）。
 
 ## 资源
