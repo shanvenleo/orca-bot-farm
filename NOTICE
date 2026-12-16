@@ -1,0 +1,18 @@
+# NOTICE
+
+This repository contains only its own scripts, templates and documentation, licensed under MIT (see LICENSE).
+
+It **does not bundle** and is **not affiliated with**:
+
+- **Orca** — the bot runtime/server. Install it from its official distribution and comply with its license.
+- **magpie** — the model gateway. Install it from its official distribution and comply with its license.
+- **Claude Code / Anthropic** — the agent runtime. Use is subject to Anthropic's terms.
+- **Model providers** — DeepSeek, Baidu Qianfan, or any provider configured in magpie; subject to their terms.
+- **CNB** — the `@cnbcool/mcp-server` package; subject to its license and terms.
+- **Tavily** — the `tavily-mcp` package; subject to its license and terms.
+- **Figma** — the remote MCP server and Figma plugin skills; subject to Figma's terms. Figma skills are not bundled; install them from the official plugin source.
+- **mattpocock-skills** — not bundled; install from its upstream source and comply with its license.
+
+Trademarks and product names belong to their owners. Mentioning them does not imply endorsement.
+
+The templates describe a workflow (secretary/product/coding/review). Adapt names, roles and policies to your organization.

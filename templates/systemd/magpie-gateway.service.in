@@ -1,0 +1,19 @@
+[Unit]
+Description=magpie web + gateway (loopback)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=__HOME__
+Environment=PATH=__HOME__/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment=MAGPIE_WEB_KEY_FILE=__HOME__/.config/magpie/web-key
+# Optional: set OUR_FREE_MODEL_BUN if magpie needs a specific bun binary
+ExecStart=/bin/sh -c 'export MAGPIE_WEB_KEY=$(cat __HOME__/.config/magpie/web-key); exec __MAGPIE_BIN__ web --addr 127.0.0.1:__MAGPIE_PORT__ --gateway --no-open'
+Restart=on-failure
+RestartSec=5
+StandardOutput=append:__HOME__/.config/magpie/magpie-gateway.log
+StandardError=append:__HOME__/.config/magpie/magpie-gateway.log
+
+[Install]
+WantedBy=default.target

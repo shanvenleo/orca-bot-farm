@@ -1,0 +1,18 @@
+[Unit]
+Description=Orca server (user-level)
+StartLimitIntervalSec=900
+StartLimitBurst=5
+
+[Service]
+Type=simple
+ExecStart=__ORCA_BIN__ serve --supervise --no-pairing --port __ORCA_PORT__ --bind 127.0.0.1 --refuse-public
+Environment=PATH=__HOME__/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment=ORCA_USER_DATA_PATH=__HOME__/.config/orca
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=90
+KillMode=process
+TasksMax=infinity
+
+[Install]
+WantedBy=default.target

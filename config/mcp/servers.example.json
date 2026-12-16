@@ -1,0 +1,28 @@
+{
+  "_comment": "Tokens are placeholders. install-mcp.sh substitutes CNB_API_TOKEN and TAVILY_API_KEY from the environment.",
+  "mcpServers": {
+    "cnb": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "-p", "@cnbcool/mcp-server@0.6.7", "cnb-mcp-stdio"],
+      "env": {
+        "API_TOKEN": "${CNB_API_TOKEN}"
+      }
+    },
+    "tavily": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "tavily-mcp@0.2.22"],
+      "env": {
+        "TAVILY_API_KEY": "${TAVILY_API_KEY}"
+      }
+    },
+    "figma": {
+      "type": "http",
+      "url": "https://mcp.figma.com/mcp",
+      "oauth": {
+        "callbackPort": 8765
+      }
+    }
+  }
+}

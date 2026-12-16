@@ -1,0 +1,10 @@
+# secrets
+secrets/
+*.age
+*.gpg
+*.key
+**/.credentials.json
+config/claude/settings.json
+backups/
+exports/
+*.log
