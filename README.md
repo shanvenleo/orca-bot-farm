@@ -1,45 +1,102 @@
 # orca-bot-farm
 
-A **Claude Code skill + bootstrap kit** for a multi-bot farm on a Linux server: Orca runs the bots, Claude Code is the agent, magpie is the model gateway, and every project is a folder with shared memory and a task inbox.
+在 Linux 服务器上搭一套**多项目 bot 农场**的 Claude Code skill + bootstrap kit。
 
-> Status: **v0.1**. Bootstrap validated on a clean Ubuntu 24.04 CVM (2C4G spot) on 2026-12-16: services, settings, model call, project template, verify pass. Still manual: Orca login/first bot, MCP tokens, Figma/Feishu. See [docs/CLEAN-VM-TEST.md](docs/CLEAN-VM-TEST.md).
+- **Orca**：bot 运行时（每个 bot 有 Home chat、SOUL、记忆、技能、MCP）
+- **Claude Code**：每个 bot 的实际 agent
+- **magpie**：模型网关
+- **每个项目**：一个目录，带共享记忆、任务收件箱和日报
 
-## What you get
+> 状态：**v0.1**。2026-12-16 在干净的 Ubuntu 24.04 CVM（2C4G 竞价实例）上验证通过：服务、settings、模型调用、项目模板、`verify.sh`。仍需手工：Orca 登录/首个 bot、MCP token、Figma/飞书。详见 [docs/CLEAN-VM-TEST.md](docs/CLEAN-VM-TEST.md)。
 
-- Orca server as a systemd **user** service, loopback only
-- magpie gateway on loopback
-- PC access via **Tailscale Serve** (tailnet-only; the current only PC entry); SSH tunnel is a fallback that needs reopening + a loopback environment; phone via Orca Relay
-- Project layout: `_template`, `TEAM.md`, `NIGHTLY.md`, per-project `memory/`, `tasks/inbox.md`, `reports/`
-- Shared **小助理** + template **产品/研发/评审**; per-project **产品-<项目>/研发-<项目>/评审-<项目>** (L2), mapped in `bots.json`
-- `产品-<项目>` is the project total lead: requirements, architecture, prototype/UI, acceptance, feedback, progress; only excluded from writing code
-- Nightly automation at 22:00, with a precheck that skips empty nights
-- Per-project bot sets (L2) and a weekly memory audit
-- Feishu **DM-only**: only **小助理** gets a connector; project bots stay internal; results go back to the current DM/thread (group optional, not configured)
-- Optional MCP: CNB, Tavily, Figma
-- Config export + age-encrypted state snapshots + restore/verify scripts
+[English](README.en.md)
 
-## What it does **not** do
+## 它解决什么问题
 
-- It does not bundle Orca or magpie; you provide their installers/binaries and comply with their licenses.
-- It does not create the first bot; Orca only allows that in the desktop UI.
-- It does not sign in to Orca, pair your phone, authorize Figma, or add Feishu connectors; those are owner approval gates.
-- It does not provide model-provider credentials.
+- 手机或 PC 给远端 bot 发任务，bot 在服务器上跑 Claude Code，经 magpie 调模型。
+- 每个项目一套 `产品 / 研发 / 评审` bot，项目记忆和 chat 不互相串。
+- 白天提需求，22:00 夜班自动执行，第二天看日报和 `STATUS.md`。
+- 小助理作为统一入口：接杂活、派任务给项目负责人、汇总进度；飞书只走 DM。
+- 配置可备份、可迁移、可更新：声明式配置进 Git，状态用 age 加密快照。
 
-“One-click” here means **one bootstrap command + a few confirmations**, not unattended setup.
+## 架构
 
-## Quick start
+```text
+飞书 DM / PC Orca（Tailscale）/ 手机 Relay
+                    │
+                 小助理
+                    │ 读项目 bots.json
+         产品-<项目>（项目总负责人）
+              ├── 研发-<项目>（TDD 实现）
+              └── 评审-<项目>（PR/安全/覆盖）
+                    │
+     项目 memory/ + tasks/inbox.md + reports/
+```
 
-1. Clone into your Claude Code skills directory:
-   ```powershell
-   git clone https://github.com/<you>/orca-bot-farm.git "$env:USERPROFILE\.claude\skills\orca-bot-farm"
-   ```
-2. Open Claude Code and ask:
-   > 用 orca-bot-farm 在这台服务器上搭一套多 bot 项目团队
-3. The skill will inspect the host, ask for `MODEL_ID`, the Orca tarball, the magpie binary, and optional tokens, then run `scripts/bootstrap.sh`.
-4. Complete the manual gates: Orca login, first bot, shared/project bots, Figma/Feishu.
-5. Run `scripts/verify.sh` and a dispatch smoke test.
+- 小助理共享；`产品/研发/评审` 共享同名 bot 只作模板。
+- 每个项目有独立 `产品-<项目>` / `研发-<项目>` / `评审-<项目>`。
+- 项目 bot 由 `apply-role-souls.sh` 注入项目身份和同项目 bot 名字。
+- 夜间任务：22:00，小助理读项目 `bots.json` 派活；没任务时 precheck 跳过。
 
-Manual bootstrap:
+## 团队编制（L2）
+
+| Bot | 职责 | 不做什么 |
+|---|---|---|
+| 小助理（共享） | 入口、杂活、调度、飞书 DM、`PORTFOLIO.md` | 产品决策、写功能代码 |
+| 产品-<项目> | **项目总负责人**：需求、架构、原型/UI、验收、问题反馈、进度 | 写功能代码 |
+| 研发-<项目> | 全栈实现、框架、TDD、PR | 合并、发布、擅自扩范围 |
+| 评审-<项目> | PR、安全、测试覆盖、清理、文档 gate | 改功能 |
+| 测试-<项目>（可选） | e2e、回归、验收 | 写产品代码 |
+
+完整职责和边界见 [docs/BOT-ROLES.md](docs/BOT-ROLES.md) 和 [templates/projects/TEAM.md](templates/projects/TEAM.md)。
+
+## 它能提供
+
+- Orca 用户级 systemd 服务，只绑 `127.0.0.1`
+- magpie 网关，只绑 loopback
+- PC 入口：Tailscale Serve（tailnet-only）；SSH 隧道作回退；手机用 Orca Relay
+- 项目模板：`_template`、`TEAM.md`、`NIGHTLY.md`、`memory/`、`tasks/inbox.md`、`reports/`
+- `new-project.sh`：建项目、写 `STATUS.md`、`bots.json`、`PORTFOLIO.md`
+- 通用 `apply-role-souls.sh`：支持 `<role>-<project>`，新增角色只需加 `_roles/<role>.md`
+- 夜间自动化 + 每周记忆审计
+- 飞书 DM-only：只给小助理一个 connector；项目 bot 不进飞书
+- 可选 MCP：CNB、Tavily、Figma
+- 配置归档 + age 加密状态快照 + 恢复/校验脚本
+
+## 它不做什么
+
+- 不打包 Orca/magpie 二进制；使用者自行获取并遵守许可。
+- 不自动创建第一个 bot；Orca 只允许 UI 创建。
+- 不代替你登录 Orca、配对手机、授权 Figma、添加飞书 connector。
+- 不提供模型供应商凭证。
+
+这里的“一键”指：**一条 bootstrap 命令 + 几个确认**，不是完全无人值守。
+
+## 前置条件
+
+- Linux（Ubuntu/Debian 测试过）
+- 非 root 用户，正常 home；`sudo` 只用于 `loginctl enable-linger`
+- Python 3、`curl`、`tar`、`openssl`
+- Node.js + npm（用于 Claude Code）
+- Orca headless tarball、magpie 二进制
+- 一个 Anthropic 兼容模型网关（magpie 或其它）
+- 可选：CNB/Tavily token、Figma 账号、飞书应用
+
+## 快速开始
+
+### 方式 A：作为 Claude Code skill
+
+```powershell
+git clone https://github.com/<you>/orca-bot-farm.git "$env:USERPROFILE\.claude\skills\orca-bot-farm"
+```
+
+在 Claude Code 里说：
+
+> 用 orca-bot-farm 在这台服务器上搭一套多 bot 项目团队
+
+skill 会检查主机、询问 `MODEL_ID` / Orca tarball / magpie 二进制 / 可选 token，然后运行 `scripts/bootstrap.sh`。
+
+### 方式 B：手动 bootstrap
 
 ```bash
 MODEL_ID=your-provider/your-model \
@@ -50,59 +107,85 @@ ANTHROPIC_AUTH_TOKEN=... \
 bash scripts/bootstrap.sh
 ```
 
-## Prerequisites
+装完后按输出里的手工步骤走；详细版见 [docs/MANUAL-STEPS.md](docs/MANUAL-STEPS.md)。
 
-- Linux (Ubuntu/Debian tested)
-- Non-root user with a normal home; `sudo` only for `loginctl enable-linger`
-- Python 3, `curl`, `tar`
-- Node.js + npm (for Claude Code)
-- Orca headless tarball and magpie binary
-- A model gateway reachable at `ANTHROPIC_BASE_URL` (magpie or any Anthropic-compatible gateway)
-- Optional: CNB/Tavily tokens, Figma account, Feishu app
+## 手工确认项
 
-## Automated vs manual
+1. Orca 登录 / 手机 Relay 配对
+2. 在 Orca 桌面端创建第一个 bot：`小助理`
+3. 套 SOUL、建共享模板 bot
+4. 每个项目创建 `产品-<项目>`/`研发-<项目>`/`评审-<项目>`（offer 卡片）
+5. 创建夜间自动化和每周记忆审计
+6. Figma OAuth（可选）、飞书 DM（可选）
 
-| Step | Automated | Manual |
+## 自动化 vs 手工
+
+| 步骤 | 自动 | 手工 |
 |---|---|---|
-| Install Claude Code / services / templates | ✅ | |
-| Settings merge (keeps base URL/token) | ✅ | |
-| Project templates, role SOULs | ✅ | |
-| MCP (CNB/Tavily) | ✅ with tokens | |
-| Nightly automation | ✅ after bots exist | |
-| Verify/doctor/backup | ✅ | |
-| Orca login / phone Relay | | ✅ |
-| First bot (`小助理`) | | ✅ UI only |
-| Shared template bots | offer cards | ✅ click Create bot |
-| Per-project bots | offer cards | ✅ create + click Create bot |
-| Figma OAuth / Feishu connector | | ✅ |
-| Model provider keys | | ✅ |
+| 安装 Claude Code / 服务 / 模板 | ✅ | |
+| settings 合并（保留 base URL/token） | ✅ | |
+| 项目模板、角色 SOUL | ✅ | |
+| MCP（CNB/Tavily） | ✅（有 token） | |
+| 夜间自动化 | ✅（bot 已存在） | |
+| verify/doctor/backup | ✅ | |
+| Orca 登录 / 手机 Relay | | ✅ |
+| 第一个 bot（小助理） | | ✅ 只能 UI |
+| 共享模板 bot | offer 卡片 | ✅ 点 Create bot |
+| 项目 bot | offer 卡片 | ✅ 创建 + 点 Create bot |
+| Figma OAuth / 飞书 connector | | ✅ |
+| 模型供应商 key | | ✅ |
 
-## Security
-
-This stack runs Claude Code with full tool access. Use a **dedicated VM**, keep Orca/magpie on loopback, and treat the server user as powerful. See [SECURITY.md](SECURITY.md).
-
-## Repository layout
+## 目录结构
 
 ```text
-SKILL.md                     Claude Code skill entry
-README.md
+SKILL.md                     Claude Code skill 入口
+README.md                    中文说明（本文件）
+README.en.md                 English
 LICENSE / NOTICE / SECURITY.md
-scripts/                     bootstrap, doctor, verify, MCP, backup, restore, automation
-templates/projects/          project template, roles, TEAM, NIGHTLY, OPERATIONS
-templates/systemd/           user service templates
-config/                      settings/MCP/versions examples
-docs/                        architecture, manual steps, backup, troubleshooting
+scripts/                     bootstrap、doctor、verify、MCP、备份、恢复、自动化
+templates/projects/          项目模板、角色、TEAM、NIGHTLY、OPERATIONS
+templates/systemd/           用户级 systemd unit 模板
+config/                      settings/MCP/版本示例
+docs/                        架构、手册、备份、排障、角色、FAQ、测试记录
 .github/workflows/           shellcheck + gitleaks
 ```
 
-## Docs
+## 文档
 
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
-- [docs/MANUAL-STEPS.md](docs/MANUAL-STEPS.md)
-- [docs/BACKUP.md](docs/BACKUP.md)
-- [docs/CLEAN-VM-TEST.md](docs/CLEAN-VM-TEST.md)
-- [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)
+- [docs/INDEX.md](docs/INDEX.md)：文档索引（先读这个）
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)：架构与 L2 隔离
+- [docs/MANUAL-STEPS.md](docs/MANUAL-STEPS.md)：逐步安装/登录/建 bot
+- [docs/BOT-ROLES.md](docs/BOT-ROLES.md)：角色职责与边界
+- [docs/BACKUP.md](docs/BACKUP.md)：配置/状态备份、迁移
+- [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)：常见故障
+- [docs/FAQ.md](docs/FAQ.md)：常见问题
+- [docs/CLEAN-VM-TEST.md](docs/CLEAN-VM-TEST.md)：干净 VM 测试记录
+
+## 网络入口
+
+- PC：Tailscale Serve（tailnet-only，当前唯一入口）；SSH 隧道已停，仅作回退（重开 + 新建 loopback 环境）
+- 手机：Orca Relay
+- Orca/magpie 始终只绑 `127.0.0.1`，不暴露公网
+
+## 飞书
+
+- **DM-only**；只给小助理一个 connector；项目 bot 不装 Feishu
+- 小助理 DM 接单 → Orca orchestration → `产品-<项目>` → 结果回当前 DM/线程
+- 群可选，当前未配置
+
+## 备份
+
+- 配置：`scripts/export-config.sh`（不含真实 token，可进私有 Git）
+- 状态：`AGE_RECIPIENT=... scripts/export-state.sh`（age 加密，含凭据）
+- 恢复：`AGE_IDENTITY=... scripts/restore-state.sh <archive>`
+- 关键：`~/.claude/settings.json` 里的 `ANTHROPIC_BASE_URL`、`ANTHROPIC_AUTH_TOKEN` 必须保留
+
+详见 [docs/BACKUP.md](docs/BACKUP.md)。
+
+## 安全
+
+这套 bot 运行 Claude Code 全工具权限。请用**专用 VM**，不要把 Orca/magpie 绑公网，不要在日常电脑上跑。详见 [SECURITY.md](SECURITY.md)。
 
 ## License
 
-MIT for this repository's own scripts and templates. Orca, magpie, Claude Code, model providers, and third-party skill packs keep their own licenses; see [NOTICE](NOTICE).
+本仓库自己的脚本/模板用 MIT；Orca、magpie、Claude Code、模型供应商和第三方技能包各有自己的许可，见 [NOTICE](NOTICE)。
