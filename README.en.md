@@ -68,6 +68,7 @@ Full duties and boundaries: [docs/BOT-ROLES.md](docs/BOT-ROLES.md) and [template
 - Doubao Search MCP (`doubao-search`) and search rules in every role SOUL (built-in WebSearch is unusable through a third-party gateway)
 - Optional MCP: CNB, Doubao Search (Volcengine), Figma
 - Config export + age-encrypted state snapshots + restore/verify scripts
+- Upgrade and auto-update: built in for Claude Code / magpie; `scripts/orca-autoupdate.sh` + systemd user timer for Orca; China GitHub mirror and checksum notes in [docs/UPGRADE.md](docs/UPGRADE.md)
 
 ## What it does **not** do
 
@@ -149,7 +150,7 @@ SKILL.md                     Claude Code skill entry
 README.md                    Chinese README
 README.en.md                 English README (this file)
 LICENSE / NOTICE / SECURITY.md
-scripts/                     bootstrap, doctor, verify, MCP, backup, restore, automation
+scripts/                     bootstrap, doctor, verify, MCP, backup, restore, upgrade, automation
 templates/projects/          project template, roles, TEAM, NIGHTLY, OPERATIONS
 templates/systemd/           user service templates
 config/                      settings/MCP/versions examples
@@ -164,6 +165,7 @@ docs/                        architecture, manual, backup, troubleshooting, role
 - [docs/MANUAL-STEPS.md](docs/MANUAL-STEPS.md): step-by-step install/login/create bots
 - [docs/BOT-ROLES.md](docs/BOT-ROLES.md): role duties and boundaries
 - [docs/BACKUP.md](docs/BACKUP.md): config/state backup and migration
+- [docs/UPGRADE.md](docs/UPGRADE.md): upgrades, auto-update, China GitHub mirrors, rollback
 - [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md): common failures
 - [docs/FAQ.md](docs/FAQ.md): frequently asked questions
 - [docs/CLEAN-VM-TEST.md](docs/CLEAN-VM-TEST.md): clean-VM test record

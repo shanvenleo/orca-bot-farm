@@ -95,6 +95,12 @@ Ask for these before changing the host. If the user does not have Orca/magpie in
 - Keep the age private key offline; never on the server.
 - Preserve `ANTHROPIC_BASE_URL` and `ANTHROPIC_AUTH_TOKEN` in settings backups; dropping them makes Claude Code say “Not logged in”.
 
+## Upgrade / auto-update
+
+- Claude Code and magpie have built-in auto-update (`claude doctor`; `magpie update auto`).
+- Orca has no built-in updater: use `scripts/orca-autoupdate.sh` (skips while a Claude agent runs; downloads via mirror first, default `https://gh-proxy.org/`, sha256 verified; rolls back on failure) plus a systemd user timer.
+- Details, China GitHub mirror notes, and rollback: `docs/UPGRADE.md`.
+
 ## Troubleshooting
 
 | Symptom | Check |
@@ -115,9 +121,10 @@ Ask for these before changing the host. If the user does not have Orca/magpie in
 - `scripts/create-nightly-automation.sh` — nightly automation
 - `scripts/create-memory-audit-automation.sh` — weekly memory audit
 - `scripts/export-config.sh`, `export-state.sh`, `restore-state.sh` — backup
+- `scripts/orca-autoupdate.sh` — Orca server auto-update (mirror + sha256 + rollback)
 - `templates/projects/` — projects, roles, TEAM, NIGHTLY
 - `templates/systemd/` — user services
 - `config/` — examples (settings, MCP, versions)
-- `docs/` — architecture, manual steps, backup, security
+- `docs/` — architecture, manual steps, backup, upgrade, security
 
 Do not silently change the user's model, gateway, account, or connectors. Ask first.

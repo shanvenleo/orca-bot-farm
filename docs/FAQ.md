@@ -63,6 +63,14 @@ CNB_API_TOKEN=... DOUBAO_SEARCH_API_KEY=... bash scripts/install-mcp.sh
 
 MCP 是 user scope，所有 bot 共享，不需要逐 bot 配。验证 `claude mcp list` 显示 `doubao-search ... ✔ Connected`。内置 WebSearch 经第三方模型网关拿不到可用结果，角色 SOUL 已写明只走豆包搜索。
 
+## 怎么升级 / 开自动更新？国内下载 GitHub 慢怎么办？
+
+见 [UPGRADE](UPGRADE.md)。要点：
+
+- Claude Code 和 magpie 用内置自动更新（`claude doctor`、`magpie update auto`）
+- Orca 没有内置更新：用 `scripts/orca-autoupdate.sh` + systemd user timer；有 bot 在跑时会跳过，校验 sha256，失败自动回滚
+- 国内下载 GitHub release 可在地址前加镜像前缀 `https://gh-proxy.org/`（实测 ~200 KB/s）；下载后必须用官方 sha256 校验；magpie 用 `magpie update mirror https://gh-proxy.org/` 设备份镜像
+
 ## 夜间任务为什么没跑？
 
 `nightly-precheck.sh` 没找到任何项目的 `tasks/inbox.md` 里有 `- [ ]` 任务时会跳过整晚。加一条任务，或手动 `automations run <id>`（手动运行不执行 precheck）。

@@ -68,6 +68,7 @@
 - 豆包搜索 MCP（`doubao-search`）+ 全角色搜索规则（内置 WebSearch 经第三方网关不可用）
 - 可选 MCP：CNB、豆包搜索（火山引擎）、Figma
 - 配置归档 + age 加密状态快照 + 恢复/校验脚本
+- 升级与自动更新：Claude Code / magpie 用内置自动更新；Orca 用 `scripts/orca-autoupdate.sh` + systemd user timer；国内 GitHub 镜像与校验见 [docs/UPGRADE.md](docs/UPGRADE.md)
 
 ## 它不做什么
 
@@ -149,7 +150,7 @@ SKILL.md                     Claude Code skill 入口
 README.md                    中文说明（本文件）
 README.en.md                 English
 LICENSE / NOTICE / SECURITY.md
-scripts/                     bootstrap、doctor、verify、MCP、备份、恢复、自动化
+scripts/                     bootstrap、doctor、verify、MCP、备份、恢复、升级、自动化
 templates/projects/          项目模板、角色、TEAM、NIGHTLY、OPERATIONS
 templates/systemd/           用户级 systemd unit 模板
 config/                      settings/MCP/版本示例
@@ -164,6 +165,7 @@ docs/                        架构、手册、备份、排障、角色、FAQ、
 - [docs/MANUAL-STEPS.md](docs/MANUAL-STEPS.md)：逐步安装/登录/建 bot
 - [docs/BOT-ROLES.md](docs/BOT-ROLES.md)：角色职责与边界
 - [docs/BACKUP.md](docs/BACKUP.md)：配置/状态备份、迁移
+- [docs/UPGRADE.md](docs/UPGRADE.md)：升级、自动更新、国内 GitHub 镜像、回滚
 - [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)：常见故障
 - [docs/FAQ.md](docs/FAQ.md)：常见问题
 - [docs/CLEAN-VM-TEST.md](docs/CLEAN-VM-TEST.md)：干净 VM 测试记录

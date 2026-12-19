@@ -76,17 +76,9 @@ bash scripts/verify.sh
 
 ## 升级
 
-1. 备份配置 + 状态，打 Git tag。
-2. 一次只升一个组件。
-3. `scripts/verify.sh` + 派活 smoke test。
+升级步骤、自动更新（Claude Code / magpie 内置，Orca 用 `scripts/orca-autoupdate.sh` + systemd timer）、国内 GitHub 镜像与回滚见 [UPGRADE](UPGRADE.md)。
 
-**Orca**：停服务 → 保留旧 `/opt` 或 `~/.local/orca-server` → 解压新版本 → 启动 → 验证。升级前备份 `~/.config/orca`。
-
-**Claude Code**：`npm i -g @anthropic-ai/claude-code@<version>`；可回滚。
-
-**magpie**：`magpie backup` → `magpie update` → 重启 → 验证模型。
-
-**Node/bun**：升级可能破坏 magpie unit 里的 bun 路径；先备份 + 测试。
+要点：一次只升一个组件；升级前留回滚点（配置归档 + age 状态快照）；升级后 `scripts/verify.sh` + 模型调用确认。
 
 ## 关键设置
 
