@@ -55,8 +55,8 @@ __ORCA_IDE__ automations create \
 
 ## 6. 每项目一套 bot（L2）
 
-- `new-project.sh` 写 `bots.json`，名字规则 `产品-<项目>`/`研发-<项目>`/`评审-<项目>`。
-- 小助理用 `bot list` 检查；缺失就 `bot create --offer` 发三张卡片，老板批准。
-- 批准后跑 `bash __PROJECTS_DIR__/apply-role-souls.sh`，再 `bot set` 三个项目 bot 为 high。
+- `new-project.sh` 写 `bots.json`，初始只有 `产品-<项目>`。
+- 小助理用 `bot list` 检查 `产品-<项目>`；缺失就 `bot create --offer` 发一张卡片，老板批准后 `apply-role-souls.sh` + `bot set ... high`，再把任务 handoff 给 `产品-<项目>`。
+- `研发-<项目>`/`评审-<项目>`（默认先提）和 `测试-<项目>` 等由 `产品-<项目>` 用 `bot create --offer` 按需发卡片；老板批准后产品套 SOUL、写入 `bots.json` 并派活。卡片出现在产品的 Orca 聊天里，老板需到 Orca 点 Create bot。
 - 共享的同名 产品/研发/评审 只作模板，不接项目工作。
 - 飞书：DM-only。小助理 connector 已添加、私聊已验证；群可选，当前未配置。飞书只对接小助理，项目 bot 不装 connector；结果回当前 DM/线程。

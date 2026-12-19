@@ -106,19 +106,19 @@ ORCA_BIN=$ORCA_BIN BOT_NAME=小助理 PROJECTS_DIR=$HOME/projects \
 bash $HOME/projects/new-project.sh <项目名> "一句话目标"
 ```
 
-它会复制模板、写 `STATUS.md`、写 `bots.json`、在 `PORTFOLIO.md` 加一行。`bots.json` 形如：
+它会复制模板、写 `STATUS.md`、写 `bots.json`（初始只有 `产品`）、在 `PORTFOLIO.md` 加一行。`bots.json` 形如：
 
 ```json
-{"产品": "产品-<项目>", "研发": "研发-<项目>", "评审": "评审-<项目>"}
+{"产品": "产品-<项目>"}
 ```
 
 然后：
 
-1. 用小助理 `bot list` 检查三个项目 bot；缺失就 `bot create --offer` 发三张卡片。
+1. 对小助理说“开新项目 …”；它检查 `产品-<项目>`，缺失就用 `bot create --offer` 发**一张**卡片。
 2. owner 在 chat 里点 **Create bot**。
-3. 运行 `apply-role-souls.sh`，给三个项目 bot 注入项目身份。
-4. `bot set` 三个项目 bot 为 high。
-5. 把第一条任务派给 `产品-<项目>`。
+3. 运行 `apply-role-souls.sh`，给 `产品-<项目>` 注入项目身份；`bot set` 设为 high。
+4. 把第一条任务派给 `产品-<项目>`。
+5. `产品-<项目>` 按需用 `bot create --offer` 发 `研发-<项目>`/`评审-<项目>`/`测试-<项目>` 卡片（默认先提研发 + 评审）；批准后产品套 SOUL、写入 `bots.json`。
 
 然后往 `tasks/inbox.md` 加第一条任务：
 
@@ -130,7 +130,7 @@ bash $HOME/projects/new-project.sh <项目名> "一句话目标"
 
 ### 项目 bot（L2）与记忆审计
 
-- 每个项目一套 `产品-<项目>`/`研发-<项目>`/`评审-<项目>`，映射在项目 `bots.json`；共享的同名 bot 只作模板。
+- 每个项目初始只有 `产品-<项目>`，`研发-<项目>`/`评审-<项目>`/`测试-<项目>` 由产品按需发卡片创建；映射在项目 `bots.json`；共享的同名 bot 只作模板。
 - 项目 bot 由 `apply-role-souls.sh` 注入项目身份；项目 bot 的 Home chat 就是项目工作 chat。
 - 查看映射：
   ```bash

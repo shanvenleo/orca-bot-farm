@@ -69,7 +69,7 @@ MCP 是 user scope，所有 bot 共享，不需要逐 bot 配。验证 `claude m
 
 ## 夜间任务跑了但没派活？
 
-检查项目 `bots.json` 的三个名字是否存在，以及 `bot list` 是否有对应 bot。缺失就发 offer 卡片，老板批准后跑 `apply-role-souls.sh` + `bot set high`。
+检查项目 `bots.json` 里的角色是否都在 `bot list` 里。缺失的角色由 `产品-<项目>` 发 offer 卡片（夜间不建 bot，次日请老板批）；批准后跑 `apply-role-souls.sh` + `bot set high`。
 
 ## 项目 bot 没有项目身份？
 
@@ -85,11 +85,15 @@ MCP 是 user scope，所有 bot 共享，不需要逐 bot 配。验证 `claude m
 bash ~/projects/new-project.sh <项目名> "一句话目标"
 ```
 
-它会写 `bots.json`、`STATUS.md`、`PORTFOLIO.md`；然后创建三个项目 bot，`apply-role-souls.sh`，`bot set high`。
+它会写 `bots.json`（初始只有 `产品`）、`STATUS.md`、`PORTFOLIO.md`；小助理发 `产品-<项目>` 一张创建卡片，批准后 `apply-role-souls.sh` + `bot set high`；`研发`/`评审`/`测试` 由 `产品-<项目>` 按需创建。
 
 ## 怎么新增角色？
 
-在 `_roles/` 放 `<role>.md`，建 `<role>-<项目>` bot，在项目 `bots.json` 加 `<role>` 键，跑 `apply-role-souls.sh` + `bot set`。`apply` 是按 `_roles/*.md` 泛化的，不需要改脚本。
+在 `_roles/` 放 `<role>.md`（建共享 `<role>` bot 作模板可选）；由 `产品-<项目>` 用 `bot create --offer` 发 `<role>-<项目>` 卡片，老板批准后跑 `apply-role-souls.sh` + 在项目 `bots.json` 加 `<role>` 键。`apply` 是按 `_roles/*.md` 泛化的，不需要改脚本。
+
+## 产品 bot 可以自己建 bot 吗？
+
+只能发创建提案：`bot create --offer` 会在产品的 Orca 聊天里放一张卡片，你点 **Create bot** 才生效（卡片不会出现在飞书）。产品只为本项目建 `<role>-<项目>`，默认先提 研发 + 评审，测试等按需；不能建 `产品-*` 或改 `小助理`。批准后产品跑 `apply-role-souls.sh` 并把新 bot 写进 `bots.json`。夜间不建 bot。
 
 ## 怎么备份/迁移？
 

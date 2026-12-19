@@ -50,7 +50,7 @@ PY
 python3 - "$dest/bots.json" "$name" <<'PY'
 import json, sys
 p, name = sys.argv[1], sys.argv[2]
-data = {"产品": f"产品-{name}", "研发": f"研发-{name}", "评审": f"评审-{name}"}
+data = {"产品": f"产品-{name}"}
 open(p, "w", encoding="utf-8").write(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
 PY
 echo "已创建: $dest"
@@ -59,5 +59,5 @@ cat <<EOF
   1) 编辑 $dest/CLAUDE.md 补充目标/范围
   2) 往 $dest/tasks/inbox.md 加第一条任务（- [ ] 任务（优先级 P1，产出：…））
   3) 或直接跟小助理说：项目 $name，任务 …，验收 …
-  4) 小助理会检查三个项目 bot，缺失会发创建卡片
+  4) 小助理会检查/发 产品-<项目> 的创建卡片；研发/评审/测试由产品按需创建
 EOF
